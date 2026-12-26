@@ -32,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _loadWeather();
+    _getCurrentLocation();
   }
 
   Future<void> _loadWeather() async {
