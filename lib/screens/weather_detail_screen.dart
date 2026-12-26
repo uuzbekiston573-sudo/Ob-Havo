@@ -349,7 +349,7 @@ class WeatherDetailScreen extends StatelessWidget {
               _infoRow(
                 Icons.water_drop_rounded,
                 Colors.lightBlueAccent,
-                'Humidity',
+                'Namlik',
                 '${weather.humidity}%',
                 _getHumidityContext(),
               ),
@@ -357,7 +357,7 @@ class WeatherDetailScreen extends StatelessWidget {
               _infoRow(
                 Icons.compress_rounded,
                 Colors.purpleAccent,
-                'Pressure',
+                'Bosim',
                 '${weather.pressure} hPa',
                 _getPressureContext(),
               ),
@@ -365,7 +365,7 @@ class WeatherDetailScreen extends StatelessWidget {
               _infoRow(
                 Icons.visibility_rounded,
                 Colors.cyanAccent,
-                'Visibility',
+                'Ko‘rinish',
                 '${(weather.visibility / 1000).toStringAsFixed(1)} km',
                 null,
               ),
@@ -373,7 +373,7 @@ class WeatherDetailScreen extends StatelessWidget {
               _infoRow(
                 Icons.cloud_rounded,
                 Colors.grey.shade400,
-                'Cloud Cover',
+                'Bulutlilik',
                 '${weather.clouds}%',
                 null,
               ),
@@ -410,26 +410,28 @@ class WeatherDetailScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Sunrise',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.5),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Quyosh chiqishi',
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.5),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                        ),
-                        Text(
-                          DateFormat('HH:mm').format(weather.localSunrise),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
+                          Text(
+                            DateFormat('HH:mm').format(weather.localSunrise),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -454,26 +456,28 @@ class WeatherDetailScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Sunset',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.5),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Quyosh botishi',
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.5),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                        ),
-                        Text(
-                          DateFormat('HH:mm').format(weather.localSunset),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
+                          Text(
+                            DateFormat('HH:mm').format(weather.localSunset),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -501,7 +505,7 @@ class WeatherDetailScreen extends StatelessWidget {
               _infoRow(
                 Icons.wb_sunny_rounded,
                 Colors.amberAccent,
-                'Daylight',
+                'Kunduz davomiyligi',
                 '${hours}h ${minutes}m',
                 null,
               ),
@@ -509,7 +513,7 @@ class WeatherDetailScreen extends StatelessWidget {
               _infoRow(
                 Icons.pin_drop_rounded,
                 Colors.greenAccent,
-                'Coordinates',
+                'Koordinatalar',
                 '${weather.lat.toStringAsFixed(2)}°, ${weather.lon.toStringAsFixed(2)}°',
                 null,
               ),
@@ -590,11 +594,11 @@ class WeatherDetailScreen extends StatelessWidget {
   }
 
   String _getWindSpeedContext() {
-    if (weather.windSpeed < 1) return 'Calm';
-    if (weather.windSpeed < 5) return 'Light breeze';
-    if (weather.windSpeed < 11) return 'Moderate wind';
-    if (weather.windSpeed < 17) return 'Strong wind';
-    return 'Very strong wind';
+    if (weather.windSpeed < 1) return 'Shamolsiz';
+    if (weather.windSpeed < 5) return 'Yengil shamol';
+    if (weather.windSpeed < 11) return 'O‘rtacha shamol';
+    if (weather.windSpeed < 17) return 'Kuchli shamol';
+    return 'Juda kuchli shamol';
   }
 
   String _getHumidityContext() {
@@ -604,9 +608,4 @@ class WeatherDetailScreen extends StatelessWidget {
     return 'High humidity';
   }
 
-  String _getPressureContext() {
-    if (weather.pressure < 1000) return 'Low pressure – possible rain';
-    if (weather.pressure > 1020) return 'High pressure – fair weather';
-    return 'Normal pressure';
-  }
-}
+  String _getP
