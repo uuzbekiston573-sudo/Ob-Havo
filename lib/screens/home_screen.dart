@@ -183,7 +183,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           CircularProgressIndicator(color: Colors.white70, strokeWidth: 3),
           SizedBox(height: 20),
           Text(
-            'Fetching weather...',
+            'Ob-havo yuklanmoqda...',
             style: TextStyle(
               color: Colors.white54,
               fontSize: 16,
@@ -209,7 +209,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ),
             const SizedBox(height: 20),
             Text(
-              _error ?? 'Something went wrong',
+              _error ?? 'Nimadir xato ketdi',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.7),
@@ -220,7 +220,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ElevatedButton.icon(
               onPressed: _loadWeather,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Retry'),
+              label: const Text('Qayta urinish'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white.withValues(alpha: 0.15),
                 foregroundColor: Colors.white,
@@ -237,7 +237,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             TextButton.icon(
               onPressed: _openSearch,
               icon: const Icon(Icons.search_rounded, size: 18),
-              label: const Text('Search City'),
+              label: const Text('Shaharni qidirish'),
               style: TextButton.styleFrom(foregroundColor: Colors.white54),
             ),
           ],
@@ -488,25 +488,25 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       items: [
         WeatherInfoTile(
           icon: Icons.thermostat_rounded,
-          label: 'FEELS LIKE',
+          label: 'HIS QILINADI',
           value: '${w.feelsLike.round()}°C',
           iconColor: Colors.orangeAccent,
         ),
         WeatherInfoTile(
           icon: Icons.water_drop_rounded,
-          label: 'HUMIDITY',
+          label: 'NAMLIK',
           value: '${w.humidity}%',
           iconColor: Colors.lightBlueAccent,
         ),
         WeatherInfoTile(
           icon: Icons.air_rounded,
-          label: 'WIND',
+          label: 'SHAMOL',
           value: '${w.windSpeed.toStringAsFixed(1)} m/s',
           iconColor: Colors.tealAccent,
         ),
         WeatherInfoTile(
           icon: Icons.compress_rounded,
-          label: 'PRESSURE',
+          label: 'BOSIM',
           value: '${w.pressure} hPa',
           iconColor: Colors.purpleAccent,
         ),
@@ -523,7 +523,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 20),
           child: SectionHeader(
-            title: 'Hourly Forecast',
+            title: 'Soatlik prognoz',
             icon: Icons.schedule_rounded,
           ),
         ),
@@ -601,7 +601,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 20),
           child: SectionHeader(
-            title: '5-Day Forecast',
+            title: '5 kunlik prognoz',
             icon: Icons.calendar_today_rounded,
           ),
         ),
@@ -652,7 +652,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Sunrise',
+                      'Quyosh chiqishi',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.5),
                         fontSize: 12,
@@ -696,7 +696,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Sunset',
+                      'Quyosh botishi',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.5),
                         fontSize: 12,
@@ -746,7 +746,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Visibility',
+                      'Ko‘rinish masofasi',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.5),
                         fontSize: 12,
@@ -790,7 +790,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Clouds',
+                      'Bulutlar',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.5),
                         fontSize: 12,
