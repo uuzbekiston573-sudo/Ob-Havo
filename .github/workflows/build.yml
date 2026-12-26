@@ -17,6 +17,9 @@ jobs:
         with:
           channel: stable
       - run: rm -rf android && flutter create --platforms=android .
+      - name: Ikonkalarni almashtirish
+        run: |
+          find lib -name '*.dart' -exec sed -i -E '/package:weather_icons/d; s/WeatherIcons\.\w*thunder\w*/Icons.flash_on_rounded/g; s/WeatherIcons\.\w*(rain|shower|sprinkle)\w*/Icons.water_drop_rounded/g; s/WeatherIcons\.\w*(snow|sleet)\w*/Icons.ac_unit_rounded/g; s/WeatherIcons\.day_sunny\b/Icons.wb_sunny_rounded/g; s/WeatherIcons\.night\w*/Icons.nightlight_round/g; s/WeatherIcons\.\w+/Icons.cloud_rounded/g; s/BoxedIcon\(/Icon(/g' {} +
       - name: Ruxsatlar
         run: |
           M=android/app/src/main/AndroidManifest.xml
