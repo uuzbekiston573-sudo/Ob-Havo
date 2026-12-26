@@ -593,13 +593,15 @@ class WeatherDetailScreen extends StatelessWidget {
     return 'Feels cooler due to wind';
   }
 
-  String _getWindSpeedContext() {
-    if (weather.windSpeed < 1) return 'Shamolsiz';
-    if (weather.windSpeed < 5) return 'Yengil shamol';
-    if (weather.windSpeed < 11) return 'O‘rtacha shamol';
-    if (weather.windSpeed < 17) return 'Kuchli shamol';
-    return 'Juda kuchli shamol';
-  }
+  
+String _getWindSpeedContext() {
+  if (weather.windSpeed < 3.6) return 'Shamolsiz';
+  if (weather.windSpeed < 18) return 'Yengil shamol';
+  if (weather.windSpeed < 39.6) return 'O‘rtacha shamol';
+  if (weather.windSpeed < 61.2) return 'Kuchli shamol';
+  return 'Juda kuchli shamol';
+}
+
 
   String _getHumidityContext() {
     if (weather.humidity < 30) return 'Very dry';
