@@ -346,8 +346,7 @@ class WeatherDetailScreen extends StatelessWidget {
         GlassCard(
           child: Column(
             children: [
-              _infoRow(
-                Icons.water_drop_rounded,
+              _infoRow( Icons.water_drop_rounded,
                 Colors.lightBlueAccent,
                 'Namlik',
                 '${weather.humidity}%',
@@ -608,4 +607,9 @@ class WeatherDetailScreen extends StatelessWidget {
     return 'High humidity';
   }
 
-  
+  String _getPressureContext() {
+    if (weather.pressure < 1000) return 'Low pressure – possible rain';
+    if (weather.pressure > 1020) return 'High pressure – fair weather';
+    return 'Normal pressure';
+  }
+}
