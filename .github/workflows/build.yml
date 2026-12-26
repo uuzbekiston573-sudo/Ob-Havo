@@ -16,7 +16,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-            - run: rm -rf android && flutter create --platforms=android .
+      - run: rm -rf android && flutter create --platforms=android .
       - name: Ruxsatlar
         run: |
           M=android/app/src/main/AndroidManifest.xml
