@@ -1,3 +1,4 @@
+
 class WeatherModel {
   final String cityName;
   final String country;
@@ -14,11 +15,11 @@ class WeatherModel {
   final int weatherId;
   final int visibility;
   final int clouds;
-  final DateTime sunrise; // UTC
-  final DateTime sunset; // UTC
+  final DateTime sunrise;
+  final DateTime sunset;
   final double lat;
   final double lon;
-  final int timezoneOffset; // seconds offset from UTC
+  final int timezoneOffset;
 
   WeatherModel({
     required this.cityName,
@@ -47,7 +48,7 @@ class WeatherModel {
     final tzOffset = (json['timezone'] != null)
         ? (json['timezone'] as num).toInt()
         : 0;
-    //print(json);
+
     return WeatherModel(
       cityName: json['name'] ?? '',
       country: json['sys']?['country'] ?? '',
@@ -57,7 +58,10 @@ class WeatherModel {
       tempMax: (json['main']['temp_max'] as num).toDouble(),
       humidity: json['main']['humidity'] as int,
       pressure: json['main']['pressure'] as int,
-      windSpeed: (json['wind']['speed'] as num).toDouble(),
+
+      // OpenWeatherMap m/s qiymatini km/soatga aylantirish
+      windSpeed: (json['wind']['speed'] as num).toDouble() * 3.6,
+
       windDeg: json['wind']?['deg'] ?? 0,
       description: json['weather'][0]['description'] ?? '',
       icon: json['weather'][0]['icon'] ?? '01d',
@@ -78,23 +82,20 @@ class WeatherModel {
     );
   }
 
-  String get iconUrl => 'https://openweathermap.org/img/wn/$icon@4x.png';
+  String get iconUrl =>
+      'https://openweathermap.org/img/wn/$icon@4x.png';
 
-  /// Convert a UTC DateTime to this location's local time
   DateTime toLocalTime(DateTime utcTime) {
     return utcTime.add(Duration(seconds: timezoneOffset));
   }
 
-  /// Get the current time at this location
   DateTime get locationNow {
     final nowUtc = DateTime.now().toUtc();
     return nowUtc.add(Duration(seconds: timezoneOffset));
   }
 
-  /// Sunrise in location's local time
   DateTime get localSunrise => toLocalTime(sunrise);
 
-  /// Sunset in location's local time
   DateTime get localSunset => toLocalTime(sunset);
 
   bool get isDay {
@@ -104,12 +105,13 @@ class WeatherModel {
     return now.isAfter(sr) && now.isBefore(ss);
   }
 
-  /// Timezone label like "UTC+5:30" or "UTC-8"
   String get timezoneLabel {
     final hours = timezoneOffset ~/ 3600;
     final minutes = (timezoneOffset.abs() % 3600) ~/ 60;
     final sign = hours >= 0 ? '+' : '';
+
     if (minutes == 0) return 'UTC$sign$hours';
+
     return 'UTC$sign$hours:${minutes.toString().padLeft(2, '0')}';
   }
 }
