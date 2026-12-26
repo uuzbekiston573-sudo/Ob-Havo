@@ -78,7 +78,7 @@ class _SearchScreenState extends State<SearchScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = 'Could not search cities. Please try again.';
+        _error = 'Qidirib bo‘lmadi. Qayta urinib ko‘ring.';
         _isLoading = false;
       });
     }
@@ -123,7 +123,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     const SizedBox(width: 12),
                     const Expanded(
                       child: Text(
-                        'Search City',
+                        'Shaharni qidirish',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 22,
@@ -150,7 +150,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     autofocus: true,
                     style: const TextStyle(color: Colors.white, fontSize: 16),
                     decoration: InputDecoration(
-                      hintText: 'Enter city name...',
+                      hintText: 'Shahar nomini kiriting...',
                       hintStyle: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
                       ),
@@ -208,7 +208,7 @@ class _SearchScreenState extends State<SearchScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Popular Cities',
+            'Mashhur shaharlar',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
@@ -302,7 +302,7 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'No cities found',
+              'Shahar topilmadi',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),
                 fontSize: 16,
