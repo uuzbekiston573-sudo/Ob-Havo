@@ -1,33 +1,29 @@
-name: Build Ob-Havo APK
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+name: ob_havo
+description: "Ob-Havo - O'zbekiston ob-havo ilovasi"
+publish_to: 'none'
+version: 1.0.0+1
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-      - run: rm -rf android && flutter create --platforms=android .
-      - name: Ikonkalarni almashtirish
-        run: |
-          find lib -name '*.dart' -exec sed -i -E '/package:weather_icons/d; s/WeatherIcons\.\w*thunder\w*/Icons.flash_on_rounded/g; s/WeatherIcons\.\w*(rain|shower|sprinkle)\w*/Icons.water_drop_rounded/g; s/WeatherIcons\.\w*(snow|sleet)\w*/Icons.ac_unit_rounded/g; s/WeatherIcons\.day_sunny\b/Icons.wb_sunny_rounded/g; s/WeatherIcons\.night\w*/Icons.nightlight_round/g; s/WeatherIcons\.\w+/Icons.cloud_rounded/g; s/BoxedIcon\(/Icon(/g' {} +
-      - name: Ruxsatlar
-        run: |
-          M=android/app/src/main/AndroidManifest.xml
-          grep -q permission.INTERNET $M || sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' $M
-          grep -q COARSE_LOCATION $M || sed -i 's|<application|<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>\n    <application|' $M
-      - run: flutter pub get
-      - run: flutter build apk --release
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ob-havo-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.0
+  geolocator: ^13.0.2
+  geocoding: ^3.0.0
+  google_fonts: ^6.2.1
+  intl: ^0.20.2
+  flutter_animate: ^4.5.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.13.1
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  shaders:
+    - shaders/weather.frag
